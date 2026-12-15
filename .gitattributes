@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.woff binary
+*.webp binary
+*.mp3 binary
+*.png binary
+index.html linguist-generated=true -diff
+src/scene/three.min.js linguist-vendored=true -diff
+src/scene/inscriptions.data.js linguist-generated=true -diff

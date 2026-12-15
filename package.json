@@ -1,0 +1,15 @@
+{
+  "name": "ruc-roam",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "中国人民大学中关村校区，十四景 3D 校园漫游",
+  "license": "MIT",
+  "homepage": "https://ruc3d.netlify.app/",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test check/site.test.mjs",
+    "test:browser": "node check/browser.cjs"
+  }
+}

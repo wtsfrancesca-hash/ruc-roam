@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#153347"><title>人大漫游 · 中关村校区｜晴光与暮色</title>
+<style>
+/* @tour.css */
+</style><!-- @fonts -->
+</head>
+<body><div id="tour9" inert>
+<canvas id="stage" tabindex="0" aria-label="中国人民大学中关村校区三维漫游"></canvas><div id="frame"></div>
+<div id="tags" hidden></div>
+<div id="ui">
+<header>
+<div class="branding">
+<canvas class="seal" id="sealmark" width="512" height="512" aria-label="中国人民大学校徽"></canvas>
+<div><canvas id="wordmark" width="973" height="186" aria-label="中国人民大学"></canvas><small>中关村校区</small></div></div>
+<nav><button id="music" title="播放配乐《明德秋光》" aria-label="播放配乐《明德秋光》"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span>配乐</span></button><i class="split"></i>
+<button id="light" title="切换晴日与黄昏 (L)" aria-label="切换光照"></button><button id="fly" title="切换俯瞰与步行 (V)" aria-label="切换俯瞰与步行"></button>
+<button id="inspect" title="切换题字特写 (Z)" aria-label="题字特写" aria-pressed="false"></button>
+<button id="mini" title="校园导览图 (M)" aria-label="校园导览图"><svg viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8-12v15"/></svg><span>导览图</span></button>
+<div class="tools"><button id="help" title="漫游指南 (/)" aria-label="漫游指南"></button><button id="full" title="全屏 (F)" aria-label="全屏"></button></div>
+</nav></header>
+<div id="info">
+<div id="transit"></div><section id="scene" aria-live="polite">
+<div class="elevation" id="sceneMark" aria-hidden="true"></div>
+<div class="chapter">
+ <div class="spot-name"><h1 class="cn" id="title">人大东门</h1></div>
+ <div class="legend"><span class="folio" id="no">01</span><i></i><span class="latin" id="english">East Gate</span></div>
+</div><span id="mode"></span>
+<p id="caption"></p></section>
+<div id="controls"><div id="groundMode"><div class="row">
+<button id="film" title="十四景短片 (C)" aria-label="播放十四景短片"></button><i class="split"></i>
+<button id="play" title="自动漫游或暂停 (空格)"></button>
+<button id="speed" hidden title="切换漫游速度">1×</button><i class="split"></i>
+<button id="prev" title="上一景 (Q)" aria-label="上一景"></button><button id="next" title="下一景 (E)" aria-label="下一景"></button>
+</div></div><div id="airMode"><button id="landNow"></button></div><div id="hint"></div></div>
+</div>
+<div id="track"><i id="line"></i><i id="bar"></i></div>
+<button id="halt" aria-label="停止行走" title="停止行走 (Esc)"><i></i>停止行走<small>Esc</small></button>
+<div class="pad" id="move"><i id="nub"></i></div>
+</div>
+<button id="return" title="显示界面" aria-label="显示界面"></button><div id="veil"></div>
+<dialog id="map"><div class="head"><div><small>EAST TO WEST　 /　14 VIEWS</small><h2>从东门到西门</h2></div><button class="close" aria-label="关闭"></button></div>
+<div class="duo"><div id="mapbox"><canvas id="land" width="1160" height="780" aria-label="校园示意图，点选编号前往"></canvas></div><div id="places"></div></div>
+<p class="note">选择编号或地名可直接前往。红线是漫游路线，蓝色箭头标记你所在的位置和朝向。</p></dialog>
+<dialog id="instructions"><div class="head"><div><small>VISITOR GUIDE</small><h2>漫游指南</h2></div><button class="close" aria-label="关闭"></button></div>
+<div class="guide"><span>前进 · 后退</span><b>↑ · ↓　或　W · S</b></div>
+<div class="guide"><span>左移 · 右移</span><b>← · →　或　A · D</b></div>
+<div class="guide"><span>快速移动</span><b>连按两次方向键或 WASD</b></div>
+<div class="guide"><span>走到目标 · 停下</span><b>单击前往 · Esc 停止</b></div>
+<div class="guide"><span>看向目标 · 环顾</span><b>右键单击 · 拖动画面</b></div>
+<div class="guide"><span>缩放 · 景点特写</span><b>滚轮或双指 · Z</b></div>
+<div class="guide"><span>上一景 · 下一景</span><b>Q · E</b></div>
+<div class="guide"><span>十四景短片 · 退出放映</span><b>C · Esc</b></div>
+<div class="guide"><span>自动漫游或暂停</span><b>空格键</b></div>
+<div class="guide"><span>导览图 · 俯瞰</span><b>M · V</b></div>
+<div class="guide"><span>晴日与黄昏延时切换 · 隐藏界面 · 全屏</span><b>L · H · F</b></div>
+<div class="guide"><span>配乐 · 回到当前景点</span><b>B · 0</b></div>
+<p class="note">静止片刻即可收起工具栏，移动鼠标或轻触画面边缘可再次显示。轻按走一步，连按同一键两次快速移动，按住第二次持续快走。也可按住 Shift 加速。单击地面走到落点，点击建筑走到楼前。途中可另点目的地，按方向键或拖动即可接管。右键单击只转动视角。手机可轻触前往或用摇杆移动。自动漫游时可随时接管。俯瞰时单击地面移动视野，点选楼名回到地面。路线依据 2024 年 5 月校园图设计，建筑参考公开照片建模，呈现海棠盛开的校园。部分立面、楼高、园林和支路为近似复原。</p>
+<p class="note credits">校名、校徽和英文标准字取自<a href="https://www.ruc.edu.cn/xuexiaobiaozhi1924747550510977025.html" target="_blank" rel="noopener">中国人民大学学校标识</a>。建筑及景观题字参考实景描摹，细笔与遮挡处有补绘。参照<a href="https://www.ruc.edu.cn/template/1/out/imgs/zgc-img7.jpg" target="_blank" rel="noopener">崇德楼航拍</a>与<a href="https://news.sina.cn/gn/2020-10-20/detail-iiznctkc6658797.d.html" target="_blank" rel="noopener">立德楼实景</a>调整楼身及标识。藏书馆门前的海棠参考<a href="https://www.ruc.edu.cn/template/1/out/imgs/zgc-img2.jpg" target="_blank" rel="noopener">学校实景</a>。<br>图书馆与国学馆题字轮廓参考 <a href="https://commons.wikimedia.org/wiki/File:中国人民大学图书馆.jpg" target="_blank" rel="noopener">Qiqianchen 图书馆</a>、<a href="https://commons.wikimedia.org/wiki/File:中国人民大学国学馆.jpg" target="_blank" rel="noopener">Chulanker 国学馆</a>，两处字形经透视校正与描摹，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 共享。</p>
+<p class="note credits">原创配乐《明德秋光》　钢琴、弦乐与长笛<br>钢琴采样 Alexander Holm · <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano V3</a>（<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>，已移调及混音）<br>弦乐与长笛 Versilian Studios · VSCO 2 CE（CC0）</p></dialog>
+</div>
+<style>
+/* @gallery.css */
+</style>
+<div id="boot">
+
+<img id="still" alt="人大东门" fetchpriority="high" src="views/0.webp?v=13">
+<img id="evening" alt="" aria-hidden="true">
+<div id="division" role="slider" tabindex="0" aria-label="拖动对照晴日和黄昏" aria-valuemin="3" aria-valuemax="97" aria-valuenow="50" hidden>
+ <span class="knob"><svg viewBox="0 0 28 28"><path d="m9 10-4 4 4 4m10-8 4 4-4 4M14 7v14"/></svg></span>
+</div>
+<div id="timePick" role="group" aria-label="光影">
+ <button type="button" data-hour="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.7"/><path d="M12 1.8v2.7m0 15v2.7M1.8 12h2.7m15 0h2.7M4.8 4.8l1.9 1.9m10.6 10.6 1.9 1.9M4.8 19.2l1.9-1.9M17.3 6.7l1.9-1.9"/></svg>晴日</button>
+ <button type="button" data-hour="both" aria-pressed="false" title="左右拖动，比较同一景点的晴日与黄昏"><svg viewBox="0 0 24 24"><path d="M12 2v20M8.5 5.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 18.5h4.5m7-13H20A1.5 1.5 0 0 1 21.5 7v10a1.5 1.5 0 0 1-1.5 1.5h-4.5"/><path fill="currentColor" stroke="none" d="M15 8h4v8h-4z"/></svg>对照</button>
+ <button type="button" data-hour="dusk" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 16.5h22M5 20h14M6.5 13.5a5.5 5.5 0 1 1 11 0M12 1.5v3.1m-8.2.7L6 7.4M20.2 5.3 18 7.4M1 12l2.4.3m17.2 0L23 12"/></svg>黄昏</button>
+</div>
+<div id="portalHead">
+<img src="ruc.png" alt="中国人民大学">
+<div id="quality">
+<button id="portalSound" title="配乐《明德秋光》" aria-label="播放配乐" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg><span>配乐</span></button><i></i>
+<button id="planB" title="切换 3D 画质"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span>轻量模式</span></button>
+</div></div>
+<div id="portalFoot">
+<div id="portalTitle" aria-live="polite">
+<div class="elevation" id="portalMark" aria-hidden="true"></div>
+<div class="chapter">
+ <div class="spot-name"><span class="cn" id="spotCN">人大东门</span><button type="button" id="extra9" hidden aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5l6 6M7 10h6M10 7v6"/></svg><span></span></button></div>
+ <div class="legend"><span class="folio" id="spotIndex">01</span><i></i><span class="latin" id="spotEN">East Gate</span></div>
+</div>
+</div>
+<div id="landingActions">
+<div class="galleryActions"><button id="prior9" aria-label="上一景" title="上一景"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next9" aria-label="下一景" title="下一景"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<button id="slidePlay"><svg viewBox="0 0 24 24"><path d="M5 4l14 8-14 8Z"/></svg><span>自动赏景</span></button>
+<button id="launch" type="button"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10"/></svg><span>进入 3D 漫游</span></button>
+</div>
+<output id="portalStatus" aria-live="polite"></output>
+<noscript><style>#landingActions,#quality,#ribbon{display:none!important}</style>请下载后用 Chrome 或 Safari 打开，当前预览无法运行交互内容。</noscript>
+</div>
+<div id="ribbon" aria-label="选择景点"></div>
+</div>
+<audio id="score" preload="none" loop src="music.mp3"></audio><script>/* @landmarks */
+/* @photos */
+/* @gallery */</script><!-- @tour -->
+</body></html>

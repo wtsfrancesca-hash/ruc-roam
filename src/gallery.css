@@ -1,0 +1,114 @@
+#boot{background:#122c3c;display:block;z-index:60;pointer-events:auto;color:#fffdf4;text-align:left;text-shadow:0 1px 6px #05162770;opacity:1;isolation:isolate;touch-action:manipulation}
+#boot:after{display:none}
+#boot.away{opacity:0;pointer-events:none}
+#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+
+#boot:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#101e2a85 0%,transparent 18%,transparent 65%,rgba(10,22,29,.29) 80%,rgba(6,14,21,.81) 100%);z-index:-1}
+#portalHead,#portalFoot,#ribbon{position:absolute;left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:center;gap:16px}
+#portalHead{top:max(4.3vh,20px,env(safe-area-inset-top))}#portalHead img{width:clamp(154px,14.3vw,240px);height:auto;filter:drop-shadow(0 1px 4px #0820394a)}
+#portalFoot{bottom:max(7.3vh,50px,env(safe-area-inset-bottom));align-items:flex-end}
+#landingActions,.galleryActions,#portalSound,#quality{display:flex;align-items:center;gap:18px}
+#landingActions{gap:clamp(13px,2.3vw,39px);flex-shrink:0}
+#portalHead button,#landingActions button{font-size:15px;line-height:1.4;letter-spacing:.055em;gap:8px;text-shadow:inherit;min-height:42px}
+#portalHead button:hover,#landingActions button:not(#launch):hover{color:var(--gold)}
+#portalHead button{color:#fff}#portalHead button[aria-pressed=true]{color:#ffebb4}
+#portalHead button svg,#portalFoot button svg{height:19px;width:19px}
+#boot .spot-name{line-height:1.2}
+#boot .spot-name .cn{font-size:clamp(28px,2.8vw,57px)}
+#ribbon{bottom:max(1.8vh,12px);height:30px;gap:0}
+#ribbon:before{content:'';width:100%;height:1px;background:#fff5;position:absolute}
+#ribbon button{position:relative;flex:1;height:30px}
+#ribbon button:before{content:'';height:5px;width:5px;background:#fff9;border-radius:50%}
+#ribbon button[aria-current=true]:before,#ribbon button:hover:before{background:var(--gold);outline:1px solid var(--gold);outline-offset:4px;width:6px;height:6px}
+#ribbon button:first-child,#ribbon button:last-child{flex:.5}#ribbon button:first-child{justify-content:flex-start}#ribbon button:last-child{justify-content:flex-end}
+#launch{background:#fffefa;color:#182b35;text-shadow:none!important;padding:14px 24px;border-radius:5px;gap:12px!important;font-weight:600;box-shadow:0 4px 18px #0d1b3229}
+#launch:enabled:hover{background:#f1ebdb;transform:translateY(-2px)}#launch:disabled{cursor:wait}#launch:disabled svg{animation:spin9 2.4s linear infinite}
+@keyframes spin9{to{transform:rotate(360deg)}}
+#portalStatus{position:absolute;right:0;bottom:calc(100% + 17px);text-align:right;background:#0e253bdc;max-width:min(92vw,460px);color:#fffdf5;padding:10px 16px;border-radius:7px;line-height:1.6;font-size:14px}
+#portalStatus:empty{display:none}
+.galleryActions{gap:12px}.galleryActions button{width:42px;height:42px;border-radius:50%;border:1px solid #fff9}
+.galleryActions button svg{stroke-width:1.5}
+#slidePlay span{white-space:nowrap}#portalTitle{flex-shrink:0}
+#quality{gap:12px}#quality i{display:inline-block;width:1px;height:14px;background:#fffb;margin:0 6px}
+@media(max-aspect-ratio:1/1){
+ #still{object-fit:cover}
+ #boot:before{background:linear-gradient(180deg,#091e3670,transparent 20%,transparent 60%,#07152ba6 90%,#07152bcc)}
+}
+@media(max-width:840px){
+ #portalHead button,#landingActions button{font-size:14px}
+ #landingActions{gap:16px}#portalHead img{width:141px}
+ #portalFoot{flex-direction:column;align-items:stretch;gap:24px}
+ #landingActions{justify-content:space-between}#launch{margin-left:auto}
+ #boot .spot-name{align-items:center;flex-direction:row;gap:11px}
+ .galleryActions{gap:8px}#portalStatus{left:0;right:auto;text-align:left}
+ #boot .spot-name .en{font-size:16px}
+ #quality{gap:6px}#quality i{margin:0 2px}#quality #portalSound span{display:none}
+}
+@media(max-width:430px){#portalHead img{width:127px}#portalFoot{gap:20px}#launch{padding:12px 15px}#landingActions{gap:11px}#portalFoot #slidePlay svg{display:none}#boot .spot-name .cn{font-size:25px}.galleryActions button{width:36px;height:36px;min-height:36px!important}}
+@media(max-width:365px){#portalFoot #slidePlay{display:none}#boot .spot-name .en{font-size:14px}}
+@media(max-height:510px) and (orientation:landscape){#portalFoot{flex-direction:row;align-items:flex-end;bottom:34px}#boot .spot-name .cn{font-size:24px}#portalHead{top:10px}#ribbon{bottom:1px}#launch{padding:9px 16px}#slidePlay{display:none}.galleryActions button{height:35px;width:35px;min-height:35px!important}.galleryActions{gap:7px}#boot .spot-name{flex-direction:column;align-items:flex-start;gap:4px}#portalHead img{width:138px}}
+#priorFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#ribbon:before{background:linear-gradient(to right,#e8d7ac 0 var(--path,0%),#ffffff54 var(--path,0%) 100%)}
+#ribbon button:after{content:attr(data-label);position:absolute;bottom:clamp(102px,12vh,168px);opacity:0;transform:translateY(2px);font-size:14px;line-height:1.4;color:#fff;white-space:nowrap;letter-spacing:.08em;background:#0e2229e8;padding:6px 11px;pointer-events:none;transition:.22s;border-radius:3px}
+#ribbon button:last-child:after{right:0}#ribbon button:first-child:after{left:0}
+#ribbon button:not([aria-current=true]):focus-visible:after{opacity:1;transform:translateY(-2px)}
+@media(hover:hover){#ribbon button:not([aria-current=true]):hover:after{opacity:1;transform:translateY(-2px)}}
+@media(max-aspect-ratio:1/1){#priorFrame{object-fit:cover}}
+@media(prefers-reduced-motion:reduce){#boot *{transition:none!important}}
+@media(max-aspect-ratio:41/50){#boot:before{background:linear-gradient(#0b202f91,transparent 17%,transparent 54%,#0a18274a 68%,#081724eb 100%)}}
+@media(max-width:840px){#ribbon button:after{display:none}}
+#portalTitle #extra9{align-self:center;letter-spacing:.065em;color:#fff;font-size:clamp(12px,1vw,15px);padding:4px 0 4px 12px;border-left:1px solid #ffffff80;gap:6px;text-shadow:0 1px 5px #07203090}
+#portalTitle #extra9[hidden]{display:none}
+#portalTitle #extra9 svg{width:15px;height:15px}
+#portalTitle #extra9:hover,#portalTitle #extra9[aria-pressed=true]{color:var(--gold)}
+@media(max-width:970px) and (min-width:841px),(max-width:370px),(max-height:510px) and (orientation:landscape) and (max-width:750px){#portalTitle #extra9{padding-left:7px}#portalTitle #extra9 svg{display:none}#portalTitle .spot-name{gap:7px}}
+@media(max-width:340px),(max-height:510px) and (orientation:landscape) and (max-width:660px){#boot #portalTitle .elevation{display:none}#boot #portalTitle .chapter{padding:0;border:none}}
+/* The two views are rendered from the same lens and camera transform. */
+#boot{--split:50%;--ivory:#fffdf5}
+#timePick{display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%);top:max(4.3vh,20px,env(safe-area-inset-top));z-index:3;isolation:isolate;border:1px solid #fff6;border-radius:35px;background:linear-gradient(115deg,#132f453f,#10253973);padding:4px;box-shadow:0 2px 15px #09172c14;backdrop-filter:blur(19px) saturate(1.2);-webkit-backdrop-filter:blur(19px) saturate(1.2)}
+#timePick button{height:34px;width:86px;gap:7px;letter-spacing:.07em;flex:none;justify-content:center;font-size:14px;text-shadow:0 1px 5px #0a192a6b;transition:color .35s;position:relative;border-radius:32px}
+#timePick svg{width:17px;height:17px;stroke-width:1.55}
+#timePick:before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);border-radius:28px;background:#fffdf4;transform:translateX(calc(var(--pos,0)*100%));transition:transform .48s cubic-bezier(.21,.85,.16,1),background .5s;box-shadow:0 2px 9px #112e4830}
+#timePick button[aria-pressed=true]{color:#172f3c;text-shadow:none}
+#timePick button[aria-pressed=false]:hover{color:#ffe6ab}
+#timePick button:focus-visible,#division:focus-visible .knob{outline:2px solid #f7ce85;outline-offset:2px}
+#boot[data-hour=dusk] #timePick:before{background:#ffe6b1}
+#evening{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;clip-path:inset(0 0 0 0);opacity:0;transition:opacity 1.18s cubic-bezier(.37,.02,.34,1),clip-path .74s cubic-bezier(.19,.88,.21,1)}
+#boot[data-hour=dusk] #evening,#boot[data-hour=both] #evening{opacity:1}
+#boot[data-hour=both] #evening{clip-path:inset(0 0 0 var(--split));transition:clip-path .72s cubic-bezier(.19,.88,.21,1),opacity .64s}
+#boot.dragLight #evening{transition:none}
+#division{position:absolute;inset:15% 0 20%;cursor:ew-resize;touch-action:none;user-select:none;outline:none}
+#division:before{content:"";position:absolute;left:var(--split);width:1px;top:-23.2%;bottom:-30.8%;background:linear-gradient(transparent 0%,#fff9e9bf 20%,#fff 42%,#ffffff00 50%,#fff 58%,#fffc 72%,transparent 97%);box-shadow:0 0 6px #2129391a}
+#division .knob{position:absolute;left:var(--split);top:53.85%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;background:#16304755;border:1.3px solid var(--ivory);border-radius:50%;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 2px 8px #0b192738;transition:background .18s;pointer-events:none}
+#division .knob svg{display:block;width:26px;height:26px;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#division:hover .knob{background:#14283896}
+#boot:not(.dragLight) #division .knob,#boot:not(.dragLight) #division:before{transition:left .24s ease-out}
+#portalHead,#portalFoot,#ribbon{z-index:2}
+#portalHead{pointer-events:none}#quality{pointer-events:auto}
+#boot[data-hour=both] #portalFoot{pointer-events:none}#boot[data-hour=both] #portalFoot button{pointer-events:auto}
+#boot[data-hour=dusk] #launch{background:#fff5df;color:#352014}
+@media(max-width:960px){#timePick button{width:73px;font-size:13px;gap:5px;height:31px}#timePick svg{width:15px;height:15px}}
+@media(max-width:725px) and (orientation:portrait){#timePick{top:calc(max(4.3vh,20px,env(safe-area-inset-top)) + 55px)}#timePick button{width:75px}#division .knob{width:38px;height:38px}#division{top:20%}#division .knob{top:50%}#division:before{top:-33.33%;bottom:-33.33%}}
+@media(max-height:510px) and (orientation:landscape){#timePick{top:11px;padding:3px}#timePick button{width:68px;font-size:12px;height:29px}#timePick:before{top:3px;bottom:3px}#boot #portalHead img{width:112px}#quality #planB span{display:none}#boot #quality i{margin:0 4px}#division .knob{width:33px;height:33px}}
+@media(max-width:568px) and (orientation:landscape){#boot #portalHead img{width:86px}#timePick button{width:54px}#timePick button svg{display:none}}
+@media(prefers-reduced-motion:reduce){#timePick:before,#evening,#division .knob,#division:before{transition:none!important}}
+/* Put contrast behind lettering instead of shading a band across the sky. */
+#boot:before,#boot:after{pointer-events:none;transition:opacity 1.18s cubic-bezier(.37,.02,.34,1)}
+#boot:after{
+ content:"";display:block;position:absolute;inset:0;z-index:-1;width:auto;height:auto;margin:0;animation:none;transform:none;
+ background:radial-gradient(ellipse clamp(285px,28vw,545px) max(110px,14vh) at 8% 3%,#062c5047,transparent),
+ radial-gradient(ellipse clamp(280px,25vw,490px) max(105px,13vh) at 93% 4%,#072c4a54,transparent),
+ radial-gradient(ellipse 35% 18% at 11% 95%,#07294552,transparent),
+ radial-gradient(ellipse 35% 16% at 85% 96%,#0729453b,transparent),
+ linear-gradient(0deg,#071e35a8,rgba(11,43,65,.16) 11%,transparent 21%)
+}
+#boot[data-hour=day]:before,#boot[data-hour=dusk]:after{opacity:0}
+#boot[data-hour=both]:before{clip-path:inset(0 0 0 var(--split))}
+#boot[data-hour=both]:after{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#boot[data-hour=both]:before,#boot[data-hour=both]:after{transition:clip-path .72s cubic-bezier(.19,.88,.21,1),opacity .64s}
+#boot.dragLight:before,#boot.dragLight:after{transition:none}
+#boot:not([data-hour=dusk]) #portalHead,#boot:not([data-hour=dusk]) #portalFoot{filter:drop-shadow(0 1px 3px #01234274)}
+@media(max-width:840px) and (orientation:portrait){
+ #boot:after{background:linear-gradient(180deg,#022e534a,transparent 14%,transparent 64%,#07243a56 78%,#041933c2)}
+}
+@media(prefers-reduced-motion:reduce){#boot:after,#boot:before{transition:none!important}}
