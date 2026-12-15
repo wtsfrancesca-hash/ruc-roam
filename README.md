@@ -2,7 +2,7 @@
 
 从东门出发，沿着求是楼的爬山虎走到教二草坪，绕过一勺池，在明德楼看最后一束夕阳。从东门到西门，十四处校园景观都可以步行探访，也可以升到空中俯瞰。
 
-[在线漫游](https://ruc3d.netlify.app/) · [离线单文件](index.html) · [十四景图册](preview/) · [明德楼日落](https://ruc3d.netlify.app/?spot=13&time=dusk) · [听《明德秋光》](art/music.mp3)
+[在线漫游](https://ruc3d.netlify.app/) · [下载离线网页](https://github.com/wtsfrancesca-hash/ruc-roam/releases/download/v1.0.0/RUC-Roam.html) · [下载源码](https://github.com/wtsfrancesca-hash/ruc-roam/archive/refs/tags/v1.0.0.zip) · [十四景图册](preview/) · [明德楼日落](https://ruc3d.netlify.app/?spot=13&time=dusk) · [听《明德秋光》](art/music.mp3)
 
 [![明德楼的晚霞，点击进入日落时分的校园](preview/12d.webp)](https://ruc3d.netlify.app/?spot=13&time=dusk)
 
@@ -10,7 +10,7 @@
 
 打开[在线版](https://ruc3d.netlify.app/)，先用底部的圆点选景。选「对照」，左右拖动分界线，同一个机位就能同时看到晴日和黄昏。想直接走进画面，点「进入 3D 漫游」。
 
-也可以下载仓库根目录的 [`index.html`](index.html)，在支持 WebGL 2 的浏览器里直接打开。模型、字体、配乐和图册都在这一个文件里，无需联网。没有 WebGL 2 时，仍可浏览横竖屏图册。
+也可以[下载离线网页](https://github.com/wtsfrancesca-hash/ruc-roam/releases/download/v1.0.0/RUC-Roam.html)，在支持 WebGL 2 的浏览器里直接打开。它与仓库根目录的 [`index.html`](index.html) 内容相同。模型、字体、配乐和图册都在这一个文件里，无需联网。没有 WebGL 2 时，仍可浏览横竖屏图册。
 
 - **步行**　用方向键或 `W A S D` 移动。快速连按两次同一方向键，第二次按住就能持续快走。也可以按住 `Shift` 加速。
 - **自由探索**　单击路面前往落点，点建筑走到楼前。拖动环顾，右键单击转向，滚轮缩放。手机上可以轻触前往或使用摇杆。
